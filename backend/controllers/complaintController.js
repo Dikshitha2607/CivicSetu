@@ -13,7 +13,6 @@ const {
 const DATA_FILE = path.resolve(
   __dirname,
   "..",
-  "..",
   "data",
   "civicsetu_cleaned_data.csv.gz"
 );
