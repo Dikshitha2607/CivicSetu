@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and operating-system files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# Personal editor settings (keep shared extension recommendations)
+**/.vscode/**
+!**/.vscode/extensions.json
+
+# Python virtual environments and generated caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Temporary files and test/build caches
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+.cache/
+.vite/
+coverage/
+htmlcov/
+test-results/
+playwright-report/
+
+# Original and processed datasets
+data/citizen-grievances.csv
+data/citizen-grievances.parquet
+data/civicsetu_cleaned_data.csv
+data/monthly_recurrence_data.csv
+data/excluded_date_records.csv
+pipeline/monthly_recurrence_data.csv
+
+.env
+.env.*
+!.env.example

@@ -1,0 +1,152 @@
+CivicSetu six-month recurrence threshold analysis
+================================================
+
+Method
+------
+Input: C:\Users\Dikshitha\academics\capstone\data\civicsetu_cleaned_data.csv
+Source rows: 1,046,361
+Eligible complaint rows: 1,046,361
+Excluded rows (missing/invalid Ward, Category, or date): 0
+  Missing Ward Name: 0
+  Missing Category: 0
+  Missing/invalid Grievance Date: 0
+Blank Complaint IDs among eligible rows: 0
+Repeated Complaint ID rows among eligible rows: 0
+Observed date range: 2021-11-22 to 2026-08-21
+Unique Ward–Category patterns: 5,852
+Rolling six-calendar-month windows: 53
+Window ends: 2022-04 to
+  2026-08 (six consecutive calendar months per window)
+Observed non-empty pattern-windows: 145,512
+
+Each monthly value is the number of source rows for one exact Ward Name + Category
+pair in that calendar month. Windows move forward one calendar month at a time.
+Only the six months in a window are read for its metrics; later months are not used.
+The first month, November 2021, is observed from November 22 onward, and the final
+month, August 2026, is observed through August 21. Their counts are partial-month
+observations, not evidence that missing days had zero complaints. Counts are row
+counts; IDs are inspected but rows are not deduplicated.
+
+Distribution of six-month complaint counts
+-------------------------------------------
+The following distribution uses non-empty Ward–Category/window observations;
+Inactive pairs in a window are not counted as observed patterns.
+Minimum: 1
+Maximum: 2,952
+Mean: 39.44
+Median: 6.00
+75th percentile: 28.00
+90th percentile: 102.00
+95th percentile: 182.00
+99th percentile: 519.00
+
+Monthly spread among observed pattern-windows
+---------------------------------------------
+Mean active months: 3.53
+Median active months: 3
+  1 active month(s): 38,278 (26.31%)
+  2 active month(s): 20,785 (14.28%)
+  3 active month(s): 14,972 (10.29%)
+  4 active month(s): 13,019 (8.95%)
+  5 active month(s): 13,612 (9.35%)
+  6 active month(s): 44,846 (30.82%)
+
+Threshold trade-offs
+--------------------
+X and Y must both be met within at least one rolling six-month window.
+Unique recurring patterns counts each Ward–Category pair once if any window
+qualifies. Pattern % uses all 5,852 unique pairs.
+Complaints associated counts source complaint rows inside qualifying windows,
+deduplicated by Ward–Category and month so overlapping windows do not count a
+complaint more than once. Complaint % uses all 1,046,361
+eligible complaint rows. The comparison CSV also reports qualifying pattern-windows.
+
+X   Y   Unique patterns   Pattern %   Complaints associated   Complaint %
+5   2      2,765     47.25%            1,025,754      98.03%
+5   3      2,700     46.14%            1,024,348      97.90%
+5   4      2,525     43.15%            1,016,910      97.19%
+5   5      2,216     37.87%            1,004,139      95.96%
+10  2      2,142     36.60%            1,006,864      96.23%
+10  3      2,123     36.28%            1,006,347      96.18%
+10  4      2,089     35.70%            1,002,606      95.82%
+10  5      1,995     34.09%              997,203      95.30%
+15  2      1,831     31.29%              989,879      94.60%
+15  3      1,819     31.08%              989,515      94.57%
+15  4      1,799     30.74%              986,249      94.26%
+15  5      1,764     30.14%              983,804      94.02%
+20  2      1,621     27.70%              973,654      93.05%
+20  3      1,612     27.55%              973,356      93.02%
+20  4      1,594     27.24%              970,285      92.73%
+20  5      1,576     26.93%              968,940      92.60%
+25  2      1,475     25.21%              957,863      91.54%
+25  3      1,471     25.14%              957,675      91.52%
+25  4      1,458     24.91%              954,713      91.24%
+25  5      1,447     24.73%              953,777      91.15%
+30  2      1,350     23.07%              941,699      90.00%
+30  3      1,346     23.00%              941,511      89.98%
+30  4      1,335     22.81%              938,613      89.70%
+30  5      1,324     22.62%              937,786      89.62%
+
+Lower thresholds are more lenient and flag more patterns; higher thresholds are
+stricter and may miss lower-volume but repeated activity. Raising Y specifically
+reduces one- or two-month spikes; raising X favors higher volume but can exclude
+consistent low-volume patterns. Review both pattern coverage and complaint
+coverage rather than optimizing either percentage alone.
+
+Recommendation for discussion (not implemented)
+------------------------------------------------
+Candidate: X = 5 complaints and Y = 3 active months.
+It identifies 2,700 unique patterns
+(46.14%) and associates
+1,024,348 unique complaint rows
+(97.90%).
+This requires activity in at least half the window, so a one- or two-month spike
+cannot qualify. The observed median is 6 complaints across 3 active months, placing
+this candidate near the center of the positive pattern-window distribution and
+matching the example of 6 complaints over 3 months. It is a reasonable starting
+point if the goal is to retain lower-volume repeated issues.
+
+For comparison, the more lenient X=5, Y=2 flags
+2,765 patterns
+(47.25%) and associates
+1,025,754 complaints
+(98.03%).
+The narrower X=10, Y=3 alternative flags
+2,123 patterns
+(36.28%) and associates
+1,006,347 complaints
+(96.18%).
+The stricter X=15, Y=4 flags
+1,799 patterns
+(30.74%) and associates
+986,249 complaints
+(94.26%).
+Before adopting any value, inspect representative patterns and decide whether
+lower-volume repeated issues should remain in scope. Complaint coverage is a
+descriptive share of source rows, not a precision/recall score or evidence that a
+pattern caused multiple reports of the same physical incident. No threshold is
+implemented by this analysis.
+
+Representative actual patterns
+-------------------------------
+Examples are selected from the observed data. The six monthly counts are shown
+in chronological order; zero means no complaint row for that pair in that month.
+  High count, concentrated in 1-2 months: Dayananda Nagar / Markets; 625 complaints in 2 active month(s), 2025-08–2026-01; 2025-08: 0, 2025-09: 0, 2025-10: 0, 2025-11: 0, 2025-12: 608, 2026-01: 17
+  High count, concentrated in 1-2 months: Okalipuram / Markets; 542 complaints in 2 active month(s), 2025-08–2026-01; 2025-08: 0, 2025-09: 0, 2025-10: 0, 2025-11: 0, 2025-12: 525, 2026-01: 17
+  High count, concentrated in 1-2 months: Shivaji Nagar / Markets; 369 complaints in 2 active month(s), 2025-08–2026-01; 2025-08: 0, 2025-09: 0, 2025-10: 0, 2025-11: 0, 2025-12: 327, 2026-01: 42
+  Moderate count, spread across 3-4 months: A.Narayanapura / Advertisement; 6 complaints in 3 active month(s), 2025-09–2026-02; 2025-09: 1, 2025-10: 0, 2025-11: 0, 2025-12: 4, 2026-01: 0, 2026-02: 1
+  Moderate count, spread across 3-4 months: A.Narayanapura / Lakes; 6 complaints in 3 active month(s), 2024-12–2025-05; 2024-12: 1, 2025-01: 3, 2025-02: 2, 2025-03: 0, 2025-04: 0, 2025-05: 0
+  Moderate count, spread across 3-4 months: A.Narayanapura / Revenue Department; 6 complaints in 3 active month(s), 2025-04–2025-09; 2025-04: 0, 2025-05: 0, 2025-06: 2, 2025-07: 2, 2025-08: 2, 2025-09: 0
+  High count, active in 5-6 months: Benniganahalli / Solid Waste (Garbage) Related; 2952 complaints in 6 active month(s), 2026-03–2026-08; 2026-03: 585, 2026-04: 599, 2026-05: 66, 2026-06: 66, 2026-07: 1182, 2026-08: 454
+  High count, active in 5-6 months: Jnanabharathi Ward / Electrical; 2460 complaints in 6 active month(s), 2026-02–2026-07; 2026-02: 230, 2026-03: 319, 2026-04: 406, 2026-05: 502, 2026-06: 556, 2026-07: 447
+  High count, active in 5-6 months: Doddanekkundi / Solid Waste (Garbage) Related; 1959 complaints in 6 active month(s), 2026-03–2026-08; 2026-03: 263, 2026-04: 308, 2026-05: 498, 2026-06: 459, 2026-07: 228, 2026-08: 203
+  Low count, active in 1 month: A.Narayanapura / Indira Canteen; 1 complaints in 1 active month(s), 2026-03–2026-08; 2026-03: 0, 2026-04: 0, 2026-05: 0, 2026-06: 1, 2026-07: 0, 2026-08: 0
+  Low count, active in 1 month: Adi Chunchanagiri Ward / Electrical; 1 complaints in 1 active month(s), 2026-03–2026-08; 2026-03: 0, 2026-04: 0, 2026-05: 0, 2026-06: 0, 2026-07: 0, 2026-08: 1
+  Low count, active in 1 month: Adi Chunchanagiri Ward / Road Maintenance(Engg); 1 complaints in 1 active month(s), 2026-03–2026-08; 2026-03: 0, 2026-04: 0, 2026-05: 0, 2026-06: 0, 2026-07: 0, 2026-08: 1
+
+Outputs
+-------
+complaint_count_distribution.csv
+monthly_spread_distribution.csv
+threshold_comparison.csv
+representative_patterns.csv
