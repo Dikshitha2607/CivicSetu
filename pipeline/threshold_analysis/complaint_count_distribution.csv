@@ -1,0 +1,2 @@
+observation_scope,rolling_six_calendar_month_windows,unique_ward_category_patterns,observed_pattern_windows,eligible_complaint_records,minimum,maximum,mean,median,p75,p90,p95,p99
+Non-empty Ward-Category x six-calendar-month rolling window,53,5852,145512,1046361,1,2952,39.4426,6.0000,28.0000,102.0000,182.0000,519.0000

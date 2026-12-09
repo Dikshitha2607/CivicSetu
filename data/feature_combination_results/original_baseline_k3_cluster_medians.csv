@@ -1,0 +1,4 @@
+Cluster,Total Complaints,Active Months,Observed Span Months,Active Runs,Inactive Gap Months,Longest Consecutive Months,Maximum Monthly Complaints,Average Complaints per Active Month,Active Ratio,Full Period Active Ratio
+0,3.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.017
+1,647.5,57.0,58.0,1.0,0.0,52.0,51.0,12.735,1.0,0.983
+2,39.0,20.0,52.0,9.0,25.0,6.0,6.0,1.94,0.468,0.345

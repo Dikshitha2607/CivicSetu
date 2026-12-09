@@ -1,0 +1,13 @@
+example_type,example_number,ward_name,category,window_start_month,window_end_month,total_complaints,active_months,average_per_active_month,maximum_monthly_complaints,month_1,month_1_complaints,month_2,month_2_complaints,month_3,month_3_complaints,month_4,month_4_complaints,month_5,month_5_complaints,month_6,month_6_complaints
+"High count, concentrated in 1-2 months",1,Dayananda Nagar,Markets,2025-08,2026-01,625,2,312.5000,608,2025-08,0,2025-09,0,2025-10,0,2025-11,0,2025-12,608,2026-01,17
+"High count, concentrated in 1-2 months",2,Okalipuram,Markets,2025-08,2026-01,542,2,271.0000,525,2025-08,0,2025-09,0,2025-10,0,2025-11,0,2025-12,525,2026-01,17
+"High count, concentrated in 1-2 months",3,Shivaji Nagar,Markets,2025-08,2026-01,369,2,184.5000,327,2025-08,0,2025-09,0,2025-10,0,2025-11,0,2025-12,327,2026-01,42
+"Moderate count, spread across 3-4 months",1,A.Narayanapura,Advertisement,2025-09,2026-02,6,3,2.0000,4,2025-09,1,2025-10,0,2025-11,0,2025-12,4,2026-01,0,2026-02,1
+"Moderate count, spread across 3-4 months",2,A.Narayanapura,Lakes,2024-12,2025-05,6,3,2.0000,3,2024-12,1,2025-01,3,2025-02,2,2025-03,0,2025-04,0,2025-05,0
+"Moderate count, spread across 3-4 months",3,A.Narayanapura,Revenue Department,2025-04,2025-09,6,3,2.0000,2,2025-04,0,2025-05,0,2025-06,2,2025-07,2,2025-08,2,2025-09,0
+"High count, active in 5-6 months",1,Benniganahalli,Solid Waste (Garbage) Related,2026-03,2026-08,2952,6,492.0000,1182,2026-03,585,2026-04,599,2026-05,66,2026-06,66,2026-07,1182,2026-08,454
+"High count, active in 5-6 months",2,Jnanabharathi Ward,Electrical,2026-02,2026-07,2460,6,410.0000,556,2026-02,230,2026-03,319,2026-04,406,2026-05,502,2026-06,556,2026-07,447
+"High count, active in 5-6 months",3,Doddanekkundi,Solid Waste (Garbage) Related,2026-03,2026-08,1959,6,326.5000,498,2026-03,263,2026-04,308,2026-05,498,2026-06,459,2026-07,228,2026-08,203
+"Low count, active in 1 month",1,A.Narayanapura,Indira Canteen,2026-03,2026-08,1,1,1.0000,1,2026-03,0,2026-04,0,2026-05,0,2026-06,1,2026-07,0,2026-08,0
+"Low count, active in 1 month",2,Adi Chunchanagiri Ward,Electrical,2026-03,2026-08,1,1,1.0000,1,2026-03,0,2026-04,0,2026-05,0,2026-06,0,2026-07,0,2026-08,1
+"Low count, active in 1 month",3,Adi Chunchanagiri Ward,Road Maintenance(Engg),2026-03,2026-08,1,1,1.0000,1,2026-03,0,2026-04,0,2026-05,0,2026-06,0,2026-07,0,2026-08,1

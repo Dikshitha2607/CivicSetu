@@ -1,0 +1,7 @@
+Feature Combination,Average Rank Across k
+Total burden + within-span ratio + runs,2.3214285714285716
+Intensity + within-span ratio + runs,2.9642857142857144
+Intensity + full-period frequency + inactive gaps,3.0714285714285716
+Peak intensity + full-period frequency + longest run,3.5714285714285716
+Intensity + full-period frequency + runs,4.285714285714286
+Original four-feature baseline,4.785714285714286
