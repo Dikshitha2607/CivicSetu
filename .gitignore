@@ -48,6 +48,7 @@ playwright-report/
 data/citizen-grievances.csv
 data/citizen-grievances.parquet
 data/civicsetu_cleaned_data.csv
+!backend/data/civicsetu_cleaned_data.csv.gz
 data/monthly_recurrence_data.csv
 data/excluded_date_records.csv
 pipeline/monthly_recurrence_data.csv

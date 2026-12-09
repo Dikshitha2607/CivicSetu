@@ -1,3 +1,4 @@
+const zlib = require("zlib");
 const fs = require("fs");
 const path = require("path");
 const csv = require("csv-parser");
@@ -14,7 +15,7 @@ const DATA_FILE = path.resolve(
   "..",
   "..",
   "data",
-  "civicsetu_cleaned_data.csv"
+  "civicsetu_cleaned_data.csv.gz"
 );
 const DATA_START = "2021-11-22";
 const DATA_THROUGH = "2026-08-21";
@@ -100,7 +101,7 @@ async function getDailyRecords(date) {
     const monthToDateCounts = new Map();
     const selectedDateCounts = new Map();
     const selectedMonth = date.slice(0, 7);
-    const fileStream = fs.createReadStream(DATA_FILE);
+    const fileStream = fs.createReadStream(DATA_FILE).pipe(zlib.createGunzip());
     const parser = csv();
     let finished = false;
 
@@ -511,6 +512,7 @@ async function getDailyComplaints(req, res) {
       getDailyRecords(date),
       getRecurrenceIndex(),
     ]);
+    
     const records = dateData.records;
     const requestedPairs = new Map();
     for (const record of records) {
