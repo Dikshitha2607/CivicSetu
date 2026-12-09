@@ -51,3 +51,7 @@ data/civicsetu_cleaned_data.csv
 data/monthly_recurrence_data.csv
 data/excluded_date_records.csv
 pipeline/monthly_recurrence_data.csv
+
+.env
+.env.*
+!.env.example
